@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
+import { usePaymentFlow } from "@/context/PaymentFlow";
 
 interface PINModalProps {
   isOpen: boolean;
@@ -12,12 +13,13 @@ interface PINModalProps {
 
 export default function PINModal({
   isOpen,
-  onClose,
   onConfirm
 }: PINModalProps) {
   const router = useRouter();
   const [pin, setPin] = useState(["", "", "", ""]);
   const [isLoading, setIsLoading] = useState(false);
+    const {  paymentStatus } = usePaymentFlow();
+  
 
   if (!isOpen) return null;
 

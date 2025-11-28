@@ -36,7 +36,7 @@ export default function PaymentFailed() {
         {/* Button */}
         <Button
           type="button"
-          onClick={() => router.push("/checkout")}
+          onClick={() => router.push("/")}
           className="w-full py-4 cursor-pointer  bg-primary text-white rounded-lg hover:bg-primary-dark transition"
         >
           Return to {MERCHANT_NAME}

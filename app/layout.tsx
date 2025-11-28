@@ -10,9 +10,42 @@ const montserrat = Montserrat({
   variable: "--font-montserrat"
 });
 
+
 export const metadata: Metadata = {
-  title: "Belyfted Payment",
-  description: "an easy to use payment gateway"
+  metadataBase: new URL("https://belyfted.com"),
+  title: {
+    default: "Belyfted Pay",
+    template: "%s | Belyfted Pay"
+  },
+  description: "A fast, seamless and secure digital payment experience.",
+  keywords: [
+    "Belyfted Pay",
+    "Payment Gateway",
+    "Nigeria Fintech",
+    "Secure Payments",
+    "Online Transfer",
+    "Checkout API"
+  ],
+
+  openGraph: {
+    type: "website",
+    url: "https://belyfted.com",
+    title: "Belyfted Pay",
+    description: "Seamless payments — transfers, cards & online checkout.",
+    siteName: "Belyfted Pay",
+    images: ["/og-banner.png"]
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Belyfted Pay",
+    description: "Experience modern digital payments with ease.",
+    images: ["/og-banner.png"]
+  },
+
+  alternates: {
+    canonical: "https://belyfted.com"
+  }
 };
 
 export default function RootLayout({

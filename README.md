@@ -69,11 +69,6 @@ All configuration is stored here:
 - `MERCHANT_NAME`: Merchant details (default: "Jumia Limited")
 - `TRANSACTION_AMOUNT`: Display transaction amount (default: "GBP 12.00")
 
-### Utils (`lib/utils.ts`)
-
-- `convertCurrency(amount, from, to)`: Convert between GBP and NGN
-- `formatCurrency(value, currency)`: Format currency for display
-
 ## Testing PIN Authentication
 
 The app uses hardcoded PIN **1234** for testing:
@@ -92,8 +87,8 @@ The app uses hardcoded PIN **1234** for testing:
    - Payment confirmation with merchant details
 
 3. **Log in**
-   - credentials Username: admin
-   - Password: 1234
+   - credentials Username: `admin`
+   - Password: `1234`
 
 
 4. **Checkout Page**
@@ -124,38 +119,6 @@ The app uses hardcoded PIN **1234** for testing:
    - 4-second countdown spinner
    - Auto-redirect to home page
 
-## Customization
-
-### Updating Exchange Rate
-
-Edit `lib/constant.ts`:
-
-```typescript
-export const EXCHANGE_RATE = "1 GBP = 2000 NGN"; // Display format
-export const RATE_GBP_TO_NGN = 2000; // Numeric value for calculations
-```
-
-### Changing Merchant Name
-
-```typescript
-export const MERCHANT_NAME = "Your Merchant Name";
-```
-
-### Modifying Payment Amount
-
-```typescript
-export const PAYMENT_AMOUNT_GBP = 12000; // Amount in GBP
-```
-
-### Updating Wallet Balances
-
-```typescript
-export const availableBalancesData = {
-  gbp: 1200, // GBP wallet balance
-  ngn: 12000000 // NGN wallet balance
-};
-```
-
 ## Styling
 
 - **Framework**: Tailwind CSS
@@ -175,17 +138,6 @@ pnpm build
 pnpm build
 pnpm start
 ```
-
-## Deployment
-
-The easiest way to deploy is using [Vercel](https://vercel.com):
-
-1. Push your code to a Git repository
-2. Connect your repository to Vercel
-3. Vercel will automatically build and deploy
-
-See [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
 ## Available Scripts
 
 ```bash
@@ -216,45 +168,13 @@ Reusable button component with loading and disabled states.
 
 Conditional alert showing conversion details when NGN wallet is selected.
 
-## Contributing
+## Future Development
 
-1. Create a feature branch
-2. Make your changes
-3. Test thoroughly with PIN `1234`
-4. Submit a pull request
+1. would add more dyanmic endpoints to enable transactions other than nigeria alone
+2. would also make seamless transaction for non belyfted customers using their bank details, phone number and little kyc to enable them initiate a transaction without having an account thus creating an account at point of transacting
 
-## Troubleshooting
-
-### Font not applying globally
-
-```bash
-# Clear build cache
-rm -rf .next
-
-# Restart dev server
-pnpm dev
 ```
 
-### Module not found errors
 
-```bash
-# Reinstall dependencies
-pnpm install
 
-# Restart dev server
-pnpm dev
-```
 
-### Currency conversion issues
-
-- Verify `RATE_GBP_TO_NGN` value in `lib/constant.ts`
-- Check `convertCurrency()` function in `lib/utils.ts`
-- Ensure wallet selection updates the display amount
-
-## License
-
-This project is licensed under the MIT License.
-
-## Support
-
-For issues or questions, please contact the development team.

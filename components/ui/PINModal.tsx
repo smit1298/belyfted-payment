@@ -18,8 +18,7 @@ export default function PINModal({
   const router = useRouter();
   const [pin, setPin] = useState(["", "", "", ""]);
   const [isLoading, setIsLoading] = useState(false);
-    const {  paymentStatus } = usePaymentFlow();
-  
+ 
 
   if (!isOpen) return null;
 
@@ -52,7 +51,7 @@ export default function PINModal({
         }
         setPin(["", "", "", ""]);
         setIsLoading(false);
-      }, 1500);
+      }, 1000);
     }
   };
 

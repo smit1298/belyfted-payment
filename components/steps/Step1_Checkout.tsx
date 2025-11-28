@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import PageWrapper from "@/components/layout/PageWrapper";
-import Card from "@/components/ui/Card";
 import { PrimaryButton } from "@/components/ui/buttons";
 import { paymentOptions } from "@/lib/constant";
 import { usePaymentFlow } from "@/context/PaymentFlow";

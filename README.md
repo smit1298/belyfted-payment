@@ -54,17 +54,6 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Project Structure
-
-```
-belyfted-payment/
-app/                # routes: checkout, Success, Error, redirect, layout.tsx  
-components/ui/      # UI components (Button, PINModal, CurrencyConversionAlert)  
-lib/                # constant.ts, utils.ts  
-public/             # images & icons  
-styles/             # globals.css
-```
-
 ## Key Files
 
 ### Constants (`lib/constant.ts`)
@@ -98,35 +87,40 @@ The app uses hardcoded PIN **1234** for testing:
 
    - Initial payment method selection
 
-2. **Confirm Page** (`/confirm`)
+2. **Confirm Page**
 
    - Payment confirmation with merchant details
 
-3. **Checkout Page** (`/checkout`)
+3. **Log in**
+   - credentials Username: admin
+   - Password: 1234
+
+
+4. **Checkout Page**
 
    - Select wallet (GBP or NGN)
    - View payment amount with automatic currency conversion
    - See available balance and conversion alert (for NGN)
    - Insufficient balance check prevents payment
 
-4. **PIN Modal**
+5. **PIN Modal**
 
    - Enter 4-digit transaction PIN
    - Test with PIN: `1234` for success
 
-5. **Success Screen** (`/Success`)
+6. **Success Screen** (`/Success`)
 
    - Display transaction confirmation
    - Show payment details
    - Button redirects to redirect page
 
-6. **Error Screen** (`/Error`)
+7. **Error Screen** (`/Error`)
 
    - Display transaction failure
    - Show possible issues
    - Option to retry
 
-7. **Redirect Page** (`/redirect`)
+8. **Redirect Page** (`/redirect`)
    - 4-second countdown spinner
    - Auto-redirect to home page
 

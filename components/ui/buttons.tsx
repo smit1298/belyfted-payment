@@ -40,7 +40,7 @@ export const YellowButton = ({
     {...props}
     disabled={loading || disabled}
     className={cx(
-      "w-full py-4 rounded-xl text-white bg-[#FCDCA7] transition",
+      "w-full py-4 rounded-xl text-white bg-[#F39c12] transition",
       loading || disabled
         ? "opacity-50 cursor-not-allowed"
         : "cursor-pointer hover:bg-[#e5c48a]"

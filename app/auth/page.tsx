@@ -1,25 +1,93 @@
 "use client";
 
 import { useState } from "react";
+import Swal from "sweetalert2";
 import PageWrapper from "@/components/layout/PageWrapper";
 import Card from "@/components/ui/Card";
 import PageHeader from "@/components/ui/PageHeader";
 import { YellowButton } from "@/components/ui/buttons";
 import { usePaymentFlow } from "@/context/PaymentFlow";
+import { useAuthStore } from "@/store/useAuthStore";
+
+interface LoginRequest {
+  username: string;
+  password: string;
+}
+
+interface LoginResponse {
+  success: boolean;
+  token: string;
+  username: string;
+}
 
 export default function SignIn() {
-    const { goNext, goPrev} = usePaymentFlow();
-  
+  const { goNext, goPrev } = usePaymentFlow();
+  const setAuth = useAuthStore((state) => state.setAuth);
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    localStorage.setItem("belyfted_user", JSON.stringify({ username }));
-    goNext();
+  // Dummy login API with unique credentials validation
+  const dummyLoginApi = async (
+    payload: LoginRequest
+  ): Promise<LoginResponse> => {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (payload.username === "admin" && payload.password === "1234") {
+          resolve({
+            success: true,
+            token: "dummy_token_123",
+            username: payload.username
+          });
+        } else {
+          reject(new Error("Invalid username or password"));
+        }
+      }, 1200);
+    });
   };
+
+ const handleLogin = async (e: React.FormEvent) => {
+   e.preventDefault();
+   setLoading(true);
+
+   try {
+     const res = await dummyLoginApi({ username, password });
+
+     setAuth(res);
+
+     await Swal.fire({
+       icon: "success",
+       title: "Login Successful 🎉",
+       text: `Welcome back, ${res.username}!`,
+       confirmButtonColor: "#FCDCA7"
+     });
+
+     goNext();
+   } catch (error: unknown) {
+     if (error instanceof Error) {
+       Swal.fire({
+         icon: "error",
+         title: "Login Failed",
+         text: error.message,
+         confirmButtonColor: "#EE4444"
+       });
+     } else {
+       Swal.fire({
+         icon: "error",
+         title: "Login Failed",
+         text: "An unexpected error occurred",
+         confirmButtonColor: "#EE4444"
+       });
+     }
+   } finally {
+     setLoading(false);
+   }
+ };
+
+
+  const isDisabled =
+    username.trim() === "" || password.trim() === "" || loading;
 
   return (
     <PageWrapper>
@@ -48,7 +116,6 @@ export default function SignIn() {
           </p>
         </div>
 
-        {/* 🔹 Sign In Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
             <h3 className="font-semibold text-lg text-[#262626]">Sign In</h3>
@@ -76,8 +143,8 @@ export default function SignIn() {
             />
           </label>
 
-          <YellowButton  type="submit">
-            Login
+          <YellowButton type="submit" disabled={isDisabled}>
+            {loading ? "Logging in..." : "Login"}
           </YellowButton>
         </form>
       </Card>

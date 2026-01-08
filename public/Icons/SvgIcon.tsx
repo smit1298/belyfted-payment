@@ -1,8 +1,9 @@
 import React from "react";
 import MuiSvgIcon, { SvgIconProps } from "@mui/material/SvgIcon";
 
-interface SvgIconComponentProps extends SvgIconProps {
+interface SvgIconComponentProps extends Omit<SvgIconProps, "fontSize"> {
   children: React.ReactNode;
+  fontSize?: SvgIconProps["fontSize"] | number;
 }
 
 export default function SvgIcon({

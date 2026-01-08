@@ -21,7 +21,7 @@ export default function PaymentSuccess() {
       <div className="max-w-md w-full rounded-2xl p-8 space-y-6 text-center">
         {/* Success Icon */}
         <div className="flex justify-center">
-          <Alert size="large" />
+          <Alert size={128} />
         </div>
 
         {/* Title */}

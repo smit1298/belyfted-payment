@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Belyfted Payment - Vanilla JS Example</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+          sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 100%;
+        padding: 40px;
+      }
+
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 28px;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 14px;
+      }
+
+      .order-summary {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
+      }
+
+      .order-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .order-item:last-child {
+        margin-bottom: 0;
+        padding-top: 10px;
+        border-top: 2px solid #dee2e6;
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .payment-methods {
+        margin-top: 30px;
+      }
+
+      .payment-methods h2 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 18px;
+      }
+
+      .payment-button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 16px;
+      }
+
+      .payment-button:hover:not(:disabled) {
+        border-color: #667eea;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .payment-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .payment-button .icon {
+        font-size: 32px;
+      }
+
+      .button-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .button-content .title {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .button-content .subtitle {
+        font-size: 14px;
+        color: #666;
+        margin: 0;
+      }
+
+      .status-container {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        background: #f8f9fa;
+        display: none;
+      }
+
+      .status-container.active {
+        display: block;
+      }
+
+      .status-container.success {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+      }
+
+      .status-container.error {
+        background: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+      }
+
+      .spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-right: 10px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .auth-status {
+        text-align: center;
+        padding: 10px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+
+      .auth-status.authenticated {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .auth-status.authenticating {
+        background: #fff3cd;
+        color: #856404;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Checkout</h1>
+      <p class="subtitle">Complete your payment securely</p>
+
+      <div id="auth-status" class="auth-status authenticating">
+        <span class="spinner"></span>
+        Authenticating...
+      </div>
+
+      <div class="order-summary">
+        <h2 style="margin-bottom: 15px; font-size: 18px; color: #333">
+          Order Summary
+        </h2>
+        <div class="order-item">
+          <span>Premium Subscription</span>
+          <span>£99.99</span>
+        </div>
+        <div class="order-item">
+          <span>Total</span>
+          <span class="amount">£99.99</span>
+        </div>
+      </div>
+
+      <div class="payment-methods">
+        <h2>Select Payment Method</h2>
+
+        <button class="payment-button" id="wallet-payment-btn" disabled>
+          <span class="icon">👛</span>
+          <div class="button-content">
+            <span class="title">Belyfted Wallet</span>
+            <span class="subtitle">Pay from your wallet balance</span>
+          </div>
+        </button>
+
+        <button class="payment-button" id="bank-payment-btn" disabled>
+          <span class="icon">🏦</span>
+          <div class="button-content">
+            <span class="title">Bank Account</span>
+            <span class="subtitle">Pay via Open Banking</span>
+          </div>
+        </button>
+      </div>
+
+      <div id="status" class="status-container"></div>
+    </div>
+
+    <script type="module">
+      // Import the SDK (adjust path as needed)
+      import BelyftedPay from "/lib/BelyftedPay.js";
+
+      // Configuration
+      const config = {
+        clientId: "your_client_id",
+        clientSecret: "your_client_secret",
+        environment: "sandbox",
+        redirectUri: window.location.origin + "/payment-callback.html",
+        encryptionKey: "your_encryption_key"
+      };
+
+      // Initialize SDK
+      const belyftedPay = new BelyftedPay(config);
+
+      // DOM elements
+      const authStatus = document.getElementById("auth-status");
+      const statusDiv = document.getElementById("status");
+      const walletBtn = document.getElementById("wallet-payment-btn");
+      const bankBtn = document.getElementById("bank-payment-btn");
+
+      // Authenticate on page load
+      async function init() {
+        try {
+          await belyftedPay.authenticate("payment:create payment:read");
+
+          authStatus.textContent = "✓ Ready to accept payments";
+          authStatus.classList.remove("authenticating");
+          authStatus.classList.add("authenticated");
+
+          // Enable payment buttons
+          walletBtn.disabled = false;
+          bankBtn.disabled = false;
+
+          console.log("Authentication successful");
+        } catch (error) {
+          console.error("Authentication failed:", error);
+          authStatus.textContent =
+            "✗ Authentication failed. Please refresh the page.";
+          authStatus.style.background = "#f8d7da";
+          authStatus.style.color = "#721c24";
+        }
+      }
+
+      // Show status
+      function showStatus(message, type = "info") {
+        statusDiv.textContent = message;
+        statusDiv.classList.add("active");
+        statusDiv.className = `status-container active ${type}`;
+      }
+
+      // Hide status
+      function hideStatus() {
+        statusDiv.classList.remove("active");
+      }
+
+      // Payment callbacks
+      const paymentCallbacks = {
+        onStatusChange: (status) => {
+          console.log("Payment status:", status);
+          const statusMessages = {
+            newPayment: "Initializing payment...",
+            awaitingAuthorization: "Awaiting authorization...",
+            authorized: "Payment authorized",
+            pending: "Processing payment...",
+            completed: "Payment completed!",
+            failed: "Payment failed"
+          };
+          showStatus(statusMessages[status] || status, "info");
+        },
+        onComplete: (result) => {
+          if (result.isSuccessful) {
+            showStatus(
+              `✓ Payment successful! Transaction: ${result.transactionId}`,
+              "success"
+            );
+            setTimeout(() => {
+              window.location.href = `/success.html?txn=${result.transactionId}`;
+            }, 2000);
+          } else {
+            showStatus(`✗ Payment failed: ${result.errorMessage}`, "error");
+          }
+        },
+        onEvent: (event) => {
+          console.log("Payment event:", event);
+        },
+        onError: (error) => {
+          console.error("Payment error:", error);
+          showStatus(`✗ Error: ${error.message}`, "error");
+        }
+      };
+
+      // Wallet payment handler
+      walletBtn.addEventListener("click", async () => {
+        hideStatus();
+
+        try {
+          // In a real app, you would create the payment request on your backend
+          const paymentRequestId = "payment_" + Date.now();
+
+          showStatus("Initiating wallet payment...", "info");
+
+          await belyftedPay.initiateWalletPayment(
+            {
+              paymentRequestId: paymentRequestId,
+              amount: 99.99,
+              currency: "GBP",
+              reference: `ORDER-${Date.now()}`,
+              description: "Premium Subscription",
+              merchantBusinessName: "Demo Store"
+            },
+            paymentCallbacks
+          );
+        } catch (error) {
+          console.error("Wallet payment initiation failed:", error);
+          showStatus(`✗ Failed to initiate payment: ${error.message}`, "error");
+        }
+      });
+
+      // Bank payment handler
+      bankBtn.addEventListener("click", async () => {
+        hideStatus();
+
+        try {
+          showStatus("Initiating bank payment...", "info");
+
+          await belyftedPay.initiateBankPayment(
+            {
+              amount: 99.99,
+              currency: "GBP",
+              reference: `ORDER-${Date.now()}`,
+              description: "Premium Subscription",
+              merchantBusinessName: "Demo Store",
+              redirectUri: config.redirectUri
+            },
+            paymentCallbacks
+          );
+        } catch (error) {
+          console.error("Bank payment initiation failed:", error);
+          showStatus(`✗ Failed to initiate payment: ${error.message}`, "error");
+        }
+      });
+
+      // Initialize on page load
+      init();
+    </script>
+  </body>
+</html>
